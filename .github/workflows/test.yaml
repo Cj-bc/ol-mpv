@@ -32,4 +32,7 @@ jobs:
         if: steps.cache-cask-executable.outputs.cache-hit != 'true'
         with:
           version: snapshot
+      # setup-cask adds ~/.cask/bin to PATH, but it is skipped when the cache hits.
+      - if: steps.cache-cask-executable.outputs.cache-hit == 'true'
+        run: echo "$HOME/.cask/bin" >> "$GITHUB_PATH"
       - run: make test
